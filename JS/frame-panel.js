@@ -164,7 +164,7 @@ frame-panel[data-theme="review"] {
     --panel-title: #244b73;
 }
 
-frame-panel[data-theme="ad"] {
+frame-panel[data-theme="resource"] {
     --panel-head-start: rgba(233, 218, 255, 0.95);
     --panel-head-end: rgba(172, 143, 220, 0.56);
     --panel-border: rgba(131, 104, 189, 0.84);

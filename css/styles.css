@@ -204,7 +204,7 @@ body {
     width: 100%;
 }
 
-.ad-page {
+.resource-page {
     min-height: 0;
     height: 100%;
     display: grid;
@@ -212,17 +212,17 @@ body {
     gap: 10px;
 }
 
-.ad-page frame-panel {
+.resource-page frame-panel {
     min-height: 0;
     height: auto;
 }
 
-.ad-action-row {
+.resource-action-row {
     flex: 0 0 auto;
     padding: 0 4px;
 }
 
-.ad-action-row .btn-next {
+.resource-action-row .btn-next {
     width: 100%;
     max-width: none;
     border-color: rgba(72, 44, 126, 0.92);
@@ -231,7 +231,7 @@ body {
     box-shadow: 0 8px 18px rgba(83, 56, 130, 0.16);
 }
 
-.ad-layout {
+.resource-layout {
     min-height: 0;
     height: 100%;
     display: grid;
@@ -239,7 +239,7 @@ body {
     gap: 12px;
 }
 
-.ad-cta {
+.resource-cta {
     display: flex;
     justify-content: center;
     align-items: stretch;
@@ -249,7 +249,7 @@ body {
     max-width: 360px;
 }
 
-.ad-card {
+.resource-card {
     min-height: 0;
     display: grid;
     grid-template-rows: minmax(180px, 1fr) auto;
@@ -266,19 +266,19 @@ body {
     overflow: hidden;
 }
 
-.ad-image-link {
+.resource-image-link {
     display: block;
     min-height: 180px;
     border-radius: 14px;
     overflow: hidden;
 }
 
-.ad-card:focus-visible {
+.resource-card:focus-visible {
     outline: 2px solid rgba(131, 104, 189, 0.62);
     outline-offset: 3px;
 }
 
-.ad-image {
+.resource-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -287,41 +287,41 @@ body {
     border: 1px solid rgba(72, 44, 126, 0.08);
 }
 
-.ad-image-link:focus-visible {
+.resource-image-link:focus-visible {
     outline: 2px solid rgba(131, 104, 189, 0.62);
     outline-offset: 3px;
 }
 
-.ad-midle {
+.resource-action {
     text-align: center;
 }
-.ad-button {
+.resource-button {
     width: 80%;
     /* outline: 2px solid rgba(131, 104, 189, 0.62); */
     outline-offset: 3px;
 
 }
 
-.ad-copy {
+.resource-copy {
     display: grid;
     gap: 4px;
     align-content: start;
 }
 
-.ad-label {
+.resource-label {
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.18em;
     color: rgba(72, 44, 126, 0.72);
 }
 
-.ad-copy strong {
+.resource-copy strong {
     font-size: 16px;
     line-height: 1.4;
     color: #37245f;
 }
 
-.ad-copy p {
+.resource-copy p {
     margin: 0;
     font-size: 12px;
     line-height: 1.6;
@@ -683,7 +683,7 @@ body {
 
 #feedbackText math-show {
     max-width: 100%;
-    font-size: 1.5em;
+    font-size: 1em;
 }
 
 /* MathJax 公式含分數、根號或上下標時，替該段文字保留足夠的上下空間。 */
@@ -712,7 +712,7 @@ math-show[inline]:has(mjx-container) {
 .review-head,
 .review-option p,
 .review-note p,
-.feedbackText {
+#feedbackText {
     font-size: var(--normaltext);
     white-space: pre-line;
 }
@@ -772,7 +772,7 @@ math-show[inline]:has(mjx-container) {
     .review-head,
     .review-option p,
     .review-note p,
-    .feedbackText {
+    #feedbackText {
         font-size: var(--mediumtext);
     }
 }
@@ -787,7 +787,7 @@ math-show[inline]:has(mjx-container) {
     .review-head,
     .review-option p,
     .review-note p,
-    .feedbackText {
+    #feedbackText {
         font-size: var(--minitext);
     }
 }
@@ -838,6 +838,11 @@ frame-panel[data-theme] {
 
 .panel-pad {
     padding: 22px 16px 18px;
+}
+
+/* The scroll viewport owns the visual inset around every scrolling content block. */
+.panel-scroll {
+    padding-block: 20px 12px;
 }
 
 .meta-row {
@@ -915,14 +920,14 @@ frame-panel[data-theme] {
     outline-offset: 2px;
 }
 
-.ad-action-row .btn-next {
+.resource-action-row .btn-next {
     border-color: #3b5b2e;
     background: #3b5b2e;
     color: #fff;
     box-shadow: 0 4px 10px rgba(30, 50, 23, 0.16);
 }
 
-.ad-card {
+.resource-card {
     padding: 10px;
     border: 1px solid #dde0d5;
     border-radius: 12px;
@@ -930,13 +935,13 @@ frame-panel[data-theme] {
     box-shadow: none;
 }
 
-.ad-image {
+.resource-image {
     border: 0;
     border-radius: 8px;
     background: #f4f4ec;
 }
 
-.ad-button {
+.resource-button {
     width: min(80%, 360px);
 }
 
@@ -952,6 +957,35 @@ frame-panel[data-theme] {
     font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", Georgia, serif;
     font-size: 17px;
     font-weight: 600;
+}
+
+.answer-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px 11px;
+    border-left: 3px solid #6f9b52;
+    border-radius: 0 8px 8px 0;
+    background: #f2f7ed;
+    color: #355a2a;
+    line-height: 1.25;
+}
+
+.answer-summary-label {
+    font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #6a7b60;
+}
+
+.answer-summary-options {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #3b6e30;
 }
 
 .review-item {
@@ -1024,6 +1058,24 @@ frame-panel[data-theme] {
     .viewport { padding-top: 5px; }
     .page { padding: 7px 10px 10px; gap: 10px; }
     .panel-pad { padding: 20px 13px 14px; }
+    .panel-scroll { padding-block: 18px 10px; }
     .topbar { padding: calc(env(safe-area-inset-top) + 9px) 12px 6px; }
     .brand-logo { height: 52px; }
+}
+
+/* Keep the evaluation text directly below its panel label instead of inheriting
+   the larger reading-area inset used by the scrollable answer list. */
+.review-page frame-panel:nth-of-type(2) .panel-scroll {
+    padding-block: 16px 8px;
+}
+
+.review-feedback {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100%;
+    padding: 8px 16px 12px;
+}
+
+.review-feedback #feedbackText {
+    width: 100%;
 }

@@ -5,11 +5,13 @@
     const PAGE_COUNT = 3;
     const optionPanel = document.querySelectorAll("frame-panel")[1];
     const submitBtn = document.getElementById("submitBtn");
-    const goToAdBtn = document.getElementById("goToAdBtn");
+    const goToResourceBtn = document.getElementById("goToResourceBtn");
     const nextQuestionBtn = document.getElementById("nextQuestionBtn");
     const questionHost = document.getElementById("questionHost");
     const choicesHost = document.getElementById("choices");
     const reviewList = document.getElementById("reviewList");
+    const answerSummary = document.getElementById("answerSummary");
+    const answerSummaryOptions = document.getElementById("answerSummaryOptions");
     const feedbackText = document.getElementById("feedbackText");
 
     let quizData = null;
@@ -214,6 +216,13 @@
 
     function renderReview(selected) {
         const selectedSet = new Set(selected);
+        const correctOptionIds = quizData.options
+            .filter((option) => Boolean(option.correct))
+            .map((option) => option.id)
+            .join("");
+
+        answerSummaryOptions.textContent = correctOptionIds;
+        answerSummary.hidden = !correctOptionIds;
 
         reviewList.innerHTML = quizData.options.map((option) => {
             const isSelected = selectedSet.has(option.id);
@@ -228,7 +237,7 @@
                                     <input type="checkbox" ${isSelected ? "checked" : ""} disabled tabindex="-1" />
                                 </label>
                                 <span>(${escapeHtml(option.id)})</span>
-                                <span class="${isCorrect ? "status-ok" : "status-bad"}">${isCorrect ? "正確" : "錯誤"}</span>
+                                <span class="${isCorrect ? "status-ok" : "status-bad"}">${isCorrect ? "O" : "X"}</span>
                             </div>
                             <span class="review-chevron" aria-hidden="true">▾</span>
                         </div>
@@ -252,6 +261,8 @@
     function setInitialState() {
         feedbackText.textContent = "";
         reviewList.innerHTML = "";
+        answerSummaryOptions.textContent = "";
+        answerSummary.hidden = true;
     }
 
     function resetQuestionState() {
@@ -405,7 +416,7 @@
         nextQuestionBtn.disabled = false;
     });
 
-    goToAdBtn?.addEventListener("click", () => {
+    goToResourceBtn?.addEventListener("click", () => {
         snapTo(2);
     });
 

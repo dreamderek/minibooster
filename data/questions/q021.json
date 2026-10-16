@@ -22,9 +22,9 @@
     },
     {
       "id": "D",
-      "text": "\\(\\frac{a+c}{b-c}=2\\)",
-      "note": "因 \\(a=b\\)，且 \\(PA=\\sqrt2(a-c)=a+c\\)，故 \\(\\frac{a+c}{b-c}=\\sqrt2\\)，不是2。",
-      "correct": false
+      "text": "\\(\\displaystyle \\frac{a+c}{b-c}=\\sqrt{2}\\)",
+      "note": "由圓與兩坐標軸相切及 \\(a>c>0\\)，可得圓心為 \\(A(a,a)\\)。又 \\(PA=\\sqrt2(a-c)=a+c\\)，因此 \\(\\displaystyle \\frac{a+c}{b-c}=\\frac{a+c}{a-c}=\\sqrt2\\)。",
+      "correct": true
     },
     {
       "id": "E",

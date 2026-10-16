@@ -8,6 +8,9 @@
     <script src="./JS/math-show.js"></script>
     <script src="./JS/frame-panel.js"></script>
     <script src="./JS/main.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./css/styles.css" />
 
 </head>
@@ -53,6 +56,10 @@
                             <div class="panel-pad">
                                 <div class="analysis">
                                     <div class="analysis-card">
+                                        <div class="answer-summary" id="answerSummary" aria-label="正確答案">
+                                            <span class="answer-summary-label">Ans:</span>
+                                            <span class="answer-summary-options" id="answerSummaryOptions"></span>
+                                        </div>
                                         <h3>作答結果 <span style="font-size: 0.7em;color:orange;">點選項看詳解</span></h3>
                                         <div class="review-list" id="reviewList"></div>
                                     </div>
@@ -70,26 +77,26 @@
                     </frame-panel>
 
                     <div class="action-bar">
-                        <button class="btn" id="goToAdBtn" type="button">再做一題 / 了解更多功能 ➔</button>
+                        <button class="btn" id="goToResourceBtn" type="button">再做一題 / 了解更多功能 ➔</button>
                     </div>
                 </section>
 
-                <section class="page ad-page" aria-label="廣告區">
-                    <div class="ad-action-row">
+                <section class="page resource-page" aria-label="學習資源">
+                    <div class="resource-action-row">
                         <button class="btn btn-next" id="nextQuestionBtn" type="button">再來一題</button>
                     </div>
 
-                    <frame-panel data-theme="ad">
+                    <frame-panel data-theme="resource">
                         <div class="panel-scroll">
-                            <div class="ad-card">
-                                <img class="ad-image" src="./assets/Advertisement.png" alt="預設廣告圖檔" />
+                            <div class="resource-card">
+                                <img class="resource-image" src="./assets/learning-card.png" alt="學習資源介紹" />
                             </div>
                         </div>
                     </frame-panel>
-                    <div class="ad-midle">
-                        <a id="adLink" href="https://mmbooster.metamath.com.tw/kpdiag/#/select" target="_blank" rel="noopener noreferrer"
-                            aria-label="前往廣告頁">
-                            <img class="ad-button" src="./assets/AdvertisementButton.png" alt="預設廣告圖檔" />
+                    <div class="resource-action">
+                        <a id="resourceLink" href="https://mmbooster.metamath.com.tw/kpdiag/#/select" target="_blank" rel="noopener noreferrer"
+                            aria-label="前往學習資源">
+                            <img class="resource-button" src="./assets/learning-action.png" alt="查看學習資源" />
                         </a>
                     </div>
                 </section>
